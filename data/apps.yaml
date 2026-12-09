@@ -1,0 +1,10 @@
+# The apps directory on the home page. Add an app = add one block here.
+#   name:        display name
+#   host:        its address under shipd.fyi (no https://)
+#   description: one plain line on what it does, and who it is for
+#   status:      live | soon
+apps:
+  - name: "Slab"
+    host: "slab.shipd.fyi"
+    description: "Slab cloud — the first app we publish under shipd.fyi."
+    status: "live"

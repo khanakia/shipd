@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+/* Hallmark · genre: modern-minimal · macrostructure: Map/Diagram · theme: custom harbour (dark paper · warm amber accent · geometric sans) · enrichment: hand-built hub diagram · nav: N5 floating pill · footer: Ft5 statement · stack: Tailwind v4 utilities */
+@theme {
+  --color-night: oklch(15% 0.028 252);
+  --color-panel: oklch(19% 0.03 252);
+  --color-raised: oklch(23% 0.032 252);
+  --color-fog: oklch(94% 0.012 250);
+  --color-mist: oklch(73% 0.02 250);
+  --color-dim: oklch(55% 0.022 250);
+  --color-line: oklch(30% 0.03 252);
+  --color-signal: oklch(79% 0.145 78);
+  --color-signal-bright: oklch(84% 0.13 80);
+  --color-on-signal: oklch(20% 0.04 80);
+  --color-live: oklch(76% 0.14 158);
+  --font-sans: ui-sans-system, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html, body { overflow-x: clip; }
+
+body {
+  background:
+    radial-gradient(60rem 34rem at 85% -10%, oklch(79% 0.145 78 / 0.10), transparent 60%),
+    radial-gradient(50rem 30rem at -10% 30%, oklch(45% 0.09 250 / 0.18), transparent 55%),
+    var(--color-night);
+}
+
+::selection { background: var(--color-signal); color: var(--color-on-signal); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 1ms !important; }
+}

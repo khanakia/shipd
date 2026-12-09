@@ -1,0 +1,12 @@
+baseURL: https://shipd.fyi/
+languageCode: en
+title: shipd.fyi
+
+disableKinds:
+  - taxonomy
+  - term
+
+params:
+  tagline: "Every app we ship, one front door."
+  intro: "shipd is where we publish our software. We build apps, launch them one by one under shipd.fyi, and sell them — Slab cloud is live now, and more apps are on the way."
+  authHost: id.shipd.fyi

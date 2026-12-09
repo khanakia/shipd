@@ -1,0 +1,61 @@
+{{ define "main" }}
+{{ $apps := hugo.Data.apps.apps }}
+{{ $authHost := .Site.Params.authHost }}
+{{ $slab := index (where $apps "host" "slab.shipd.fyi") 0 }}
+{{ $wrap := "mx-auto max-w-6xl px-6" }}
+
+<section class="pt-24 pb-16 md:pt-32 md:pb-20">
+  <div class="{{ $wrap }} grid md:grid-cols-12 gap-8 md:gap-16 items-end">
+    <h1 class="md:col-span-7 min-w-0 text-[clamp(2.75rem,6vw+1rem,5rem)] leading-[0.98] tracking-[-0.035em] font-bold m-0 break-anywhere">We <span class="text-signal">ship</span><br>apps.</h1>
+    <div class="md:col-span-5 min-w-0">
+      <p class="text-mist text-lg m-0 mb-6 max-w-md">{{ .Site.Params.intro }}</p>
+      <div class="flex gap-3 flex-wrap">
+        <a class="inline-flex items-center rounded-full bg-signal text-on-signal border border-signal px-6 py-3 text-[0.9375rem] font-semibold whitespace-nowrap no-underline hover:bg-signal-bright active:translate-y-px transition" href="https://{{ $slab.host }}/">Get Slab</a>
+        <a class="inline-flex items-center rounded-full bg-transparent text-fog border border-line px-6 py-3 text-[0.9375rem] font-semibold whitespace-nowrap no-underline hover:border-mist active:translate-y-px transition" href="#apps">Browse the apps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pb-20" aria-label="Featured app">
+  <div class="{{ $wrap }}">
+    <a href="https://{{ $slab.host }}/" class="group block rounded-3xl border border-line bg-panel px-8 py-10 md:px-12 md:py-14 no-underline text-fog hover:border-signal transition-colors">
+      <div class="flex items-start justify-between gap-6 flex-wrap">
+        <div class="min-w-0">
+          <p class="m-0 mb-3 font-mono text-xs text-signal break-anywhere">{{ $slab.host }}</p>
+          <h2 class="text-[clamp(2.25rem,5vw,3.75rem)] leading-none tracking-[-0.03em] font-bold m-0 mb-4">Slab</h2>
+          <p class="m-0 text-mist text-lg max-w-xl">Slab cloud is live. Open it, take a look around, and make it yours.</p>
+        </div>
+        <span class="inline-flex items-center gap-2 rounded-full bg-signal text-on-signal px-5 py-2.5 text-[0.9375rem] font-semibold whitespace-nowrap group-hover:bg-signal-bright transition-colors">Open Slab <span aria-hidden="true">↗</span></span>
+      </div>
+      <div class="flex items-center gap-2 mt-10 text-live text-[0.9375rem] font-medium">
+        <span class="w-2 h-2 rounded-full bg-live shrink-0" aria-hidden="true"></span> Live now
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="border-t border-line py-16" id="apps" aria-label="All apps">
+  <div class="{{ $wrap }}">
+    <h2 class="text-[clamp(1.375rem,1.5vw+1rem,1.75rem)] tracking-tight font-semibold m-0 mb-1">The apps</h2>
+    <p class="text-dim m-0 mb-10 max-w-xl">Published one by one under shipd.fyi. This list grows as each app launches.</p>
+    <div class="border-t border-line">
+      {{ range $apps }}
+      {{ partial "app-card.html" . }}
+      {{ end }}
+      <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 items-baseline py-6 px-1 border-b border-dashed border-line min-w-0">
+        <span class="text-[1.375rem] font-semibold tracking-tight text-dim min-w-0">More apps coming</span>
+        <span class="font-mono text-xs text-dim break-anywhere">*.shipd.fyi</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="border-t border-line py-10" aria-label="Accounts">
+  <div class="{{ $wrap }} flex flex-wrap items-baseline gap-x-4 gap-y-1">
+    <p class="m-0 text-mist text-[0.9375rem]">One account for every app —</p>
+    <a href="https://{{ $authHost }}/" class="font-mono text-xs text-signal break-anywhere hover:text-signal-bright transition-colors">{{ $authHost }}</a>
+    <p class="m-0 text-dim text-[0.9375rem]">sign in once, use them all.</p>
+  </div>
+</section>
+{{ end }}
